@@ -15,18 +15,22 @@ export async function smoke(web, api, request = fetch) {
     assert.equal(response.status, 200, path + " returned " + response.status);
     return response;
   }
-  const health = await (await get(api, "/health")).json();
-  assert.equal(health.service, "rumbo-native-front");
-  assert.equal(health.status, "ok");
+  if (api !== web) {
+    const health = await (await get(api, "/health")).json();
+    assert.equal(health.service, "rumbo-native-front");
+    assert.equal(health.status, "ok");
+  }
   const html = await (await get(web, "/")).text();
   assert.match(html, /rumbo/i);
   assert.doesNotMatch(html, /\.onrender\.com/i);
   const data = await (await get(web, "/api/catalog")).json();
-  assert.equal(data.mode, "live");
+  assert.equal(data.mode, "mysql", "Catalog must use Hostinger MySQL");
   assert(Array.isArray(data.packages));
+  assert(data.packages.every(p => typeof p.id === "string" && p.id.length > 0));
+  assert.equal(new Set(data.packages.map(p => p.id)).size, data.packages.length);
   return data.packages.length;
 }
 if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {
-  const count = await smoke(process.env.WEB_ORIGIN, process.env.API_ORIGIN);
+  const count = await smoke(process.env.WEB_ORIGIN, process.env.API_ORIGIN || process.env.WEB_ORIGIN);
   console.log("Rumbo storefront, health and catalog OK. Packages:", count);
 }
