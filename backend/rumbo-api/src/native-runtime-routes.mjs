@@ -10,7 +10,7 @@ function rawJson(req){try{if(!Buffer.isBuffer(req.body)||!req.body.length)return
 function hmac(secret,value){return crypto.createHmac("sha256",secret).update(value,"utf8").digest("hex")}
 function safeEqual(a,b){if(!/^[0-9a-f]{64}$/i.test(a)||!/^[0-9a-f]{64}$/i.test(b))return false;return crypto.timingSafeEqual(Buffer.from(a,"hex"),Buffer.from(b,"hex"))}
 function sha256(v){return crypto.createHash("sha256").update(v).digest("hex")}
-function publicUrl(){return clean(process.env.RUMBO_PUBLIC_URL||process.env.RUMBO_STOREFRONT_URL||"https://rumbo-storefront.onrender.com").replace(/\/$/,"")}
+function publicUrl(){return clean(process.env.RUMBO_PUBLIC_URL||process.env.RUMBO_STOREFRONT_URL||"http://localhost:3000").replace(/\/$/,"")}
 function checkoutSecret(){return clean(process.env.RUMBO_PAYMENT_CHECKOUT_SECRET)}
 function canonicalCheckout(values){return new URLSearchParams(Object.entries(values).sort(([a],[b])=>a.localeCompare(b))).toString()}
 function bookingJson(row){if(!row)return null;return{id:row.id,reference:row.reference,status:row.status,product_name:row.product_name,country:row.country,departure_date:row.departure_date,return_date:row.return_date,adults:Number(row.adults),children:Number(row.children),contact_channel:row.contact_channel,unit_price_amount:row.unit_price_amount==null?null:Number(row.unit_price_amount),total_amount:row.total_amount==null?null:Number(row.total_amount),price_display:row.price_display,currency:row.currency,remaining_capacity:row.available_capacity==null?null:Number(row.available_capacity),payment_status:row.payment_status||null,payment_url:row.payment_url||null,hold_expires_at:row.hold_expires_at,created_at:row.created_at,updated_at:row.updated_at}}
