@@ -70,7 +70,7 @@ export function hasCatalogDatabase() {
 
 export async function readCatalog() {
   const uri = process.env.DATABASE_URL?.trim();
-  if (!uri) return catalogPreview;
+  if (!uri) return { mode: "unavailable", message: "La conexión al catálogo MySQL no está configurada.", packages: [] };
   try {
     const pool = getPool(uri);
     globals.rumboMigration ??= initialize(pool).catch(error => {
