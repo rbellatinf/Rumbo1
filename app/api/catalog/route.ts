@@ -1,6 +1,6 @@
 import { NextResponse } from "next/server";
 import { accessConfiguration, backendMessage, fetchRumboApi, parseJson } from "../../../lib/rumbo-access";
-import { catalogPreview } from "../../../lib/published-catalog";
+import { hasCatalogDatabase, readCatalog } from "../../../lib/hostinger-catalog";
 import type { TravelPackage } from "../../../lib/travel-packages";
 
 export const dynamic = "force-dynamic";
@@ -21,7 +21,13 @@ function toPackage(product:NativeProduct):TravelPackage{
 
 export async function GET(){
  const provider=accessConfiguration();
- if (!provider) return NextResponse.json(catalogPreview, { headers: { "Cache-Control": "no-store" } });
+ if (hasCatalogDatabase() || !provider) {
+   const catalog = await readCatalog();
+   return NextResponse.json(catalog, {
+     status: catalog.mode === "unavailable" ? 503 : 200,
+     headers: { "Cache-Control": "private, no-store" },
+   });
+ }
  try{
   const response=await fetchRumboApi(provider,"/api/catalog");
   const payload=await parseJson(response) as {products?:NativeProduct[]};

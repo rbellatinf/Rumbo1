@@ -2,13 +2,13 @@
 
 import { Clock3, Search, MapPin } from "lucide-react";
 import { useState } from "react";
-import type { catalogPreview } from "../../lib/published-catalog";
+import type { readCatalog } from "../../lib/hostinger-catalog";
 import PackageImageCarousel from "../components/PackageImageCarousel";
 import styles from "./PublishedCatalog.module.css";
 
 const normalize = (value: string) => value.normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase().trim();
 
-export default function PublishedCatalog({ catalog }: { catalog: typeof catalogPreview }) {
+export default function PublishedCatalog({ catalog }: { catalog: Awaited<ReturnType<typeof readCatalog>> }) {
   const [query, setQuery] = useState("");
   const terms = normalize(query).split(/\s+/);
   const results = catalog.packages.filter(p => {
@@ -16,6 +16,10 @@ export default function PublishedCatalog({ catalog }: { catalog: typeof catalogP
     return terms.every(word => text.includes(word));
   });
   const cities = Array.from(new Set(catalog.packages.map(p => p.city)));
+
+  if (catalog.mode === "unavailable") return <main className="offers-section">
+    <h1>Rumbo</h1><p role="alert">{catalog.message}</p><button type="button" onClick={() => window.location.reload()}>Volver a cargar</button>
+  </main>;
 
   return <main>
     <section className={`hero ${styles.hero}`}>
@@ -54,7 +58,7 @@ export default function PublishedCatalog({ catalog }: { catalog: typeof catalogP
         {["", ...cities].map(city => <button key={city} type="button" aria-pressed={query === city}
           onClick={() => setQuery(city)}>{city || "Todos"}</button>)}
       </div>
-      <p key={results.length} className={styles.count} role="status">{results.length === 0 ? "No encontramos coincidencias. Prueba con otro destino o elige Todos." :
+      <p key={results.length} className={styles.count} role="status">{!catalog.packages.length ? "No hay paquetes publicados en este momento." : results.length === 0 ? "No encontramos coincidencias. Prueba con otro destino o elige Todos." :
         results.length === 1 ? "1 paquete" : results.length + " paquetes"}</p>
       <div className={`deal-grid ${styles.grid}`}>
         {results.map(p => <article className="deal-card" key={p.id}>

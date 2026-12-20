@@ -31,7 +31,8 @@ test("renders Rumbo metadata using the production Next.js build", async (t) => {
     const result = await fetch(new URL("/api/catalog", response.url));
     assert.equal(result.status, 200);
     const catalog = await result.json();
-    assert.equal(catalog.mode, "snapshot");
+    assert.equal(catalog.mode, process.env.DATABASE_URL ? "mysql" : "snapshot");
+    assert.match(result.headers.get("cache-control"), /no-store/);
     assert.equal(catalog.packages.length, 14);
     assert.equal(new Set(catalog.packages.map(p => p.id)).size, 14);
     for (const p of catalog.packages) {
