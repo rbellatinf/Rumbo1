@@ -16,7 +16,8 @@ export function accessConfiguration(): AccessProvider | null {
   return { kind: "rumbo", apiUrl, apiKey: process.env.RUMBO_API_KEY?.trim() || undefined };
 }
 export function providerUrl(provider: AccessProvider, rumboPath: string, _removedLegacyPath?: string) { return `${provider.apiUrl}${rumboPath}`; }
-export function providerHeaders(provider: AccessProvider, options: { token?: string; json?: boolean } = {}): Record<string,string> {
+// Accept the legacy role hint for compatibility only. Never forward it or use it to authorize a request.
+export function providerHeaders(provider: AccessProvider, options: { token?: string; json?: boolean; demoRole?: string } = {}): Record<string,string> {
   const headers: Record<string,string> = {};
   if (provider.apiKey) headers["X-Rumbo-API-Key"] = provider.apiKey;
   if (options.json) headers["Content-Type"] = "application/json";
