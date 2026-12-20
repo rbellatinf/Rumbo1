@@ -12,7 +12,10 @@ const AGENCY_PORT = Number(process.env.RUMBO_AGENCY_PORT || 4003);
 const API_KEY = process.env.RUMBO_API_KEY || "";
 const RESEND_API_KEY = process.env.RESEND_API_KEY || "";
 const MAIL_FROM = process.env.RUMBO_MAIL_FROM || "";
-const PUBLIC_URL = (process.env.RUMBO_PUBLIC_URL || "https://rumbo-storefront.onrender.com").replace(/\/$/, "");
+if (process.env.NODE_ENV === "production" && !/^https:\/\//.test(process.env.RUMBO_PUBLIC_URL || "")) {
+  throw new Error("Set RUMBO_PUBLIC_URL to the HTTPS storefront origin");
+}
+const PUBLIC_URL = (process.env.RUMBO_PUBLIC_URL || "http://localhost:3000").replace(/\/$/, "");
 const pool = new Pool({
   connectionString: process.env.DATABASE_URL,
   ssl: process.env.PGSSLMODE === "disable" ? false : { rejectUnauthorized: false },
@@ -277,4 +280,4 @@ app.use(async (req, res) => {
   }
 });
 
-app.listen(PORT, "0.0.0.0", () => console.log(`Rumbo public edge listening on ${PORT}; gateway=${GATEWAY_PORT}; core=${CORE_PORT}; agency=${AGENCY_PORT}`));
+app.listen(PORT,"127.0.0.1", () => console.log(`Rumbo public edge listening on ${PORT}; gateway=${GATEWAY_PORT}; core=${CORE_PORT}; agency=${AGENCY_PORT}`));
