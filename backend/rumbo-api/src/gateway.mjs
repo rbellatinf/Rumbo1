@@ -304,4 +304,4 @@ app.use(async (req, res) => {
   } catch (error) { console.error(error); res.status(502).json({ error: { message: "Rumbo core no respondió." } }); }
 });
 
-app.listen(PORT,"0.0.0.0",()=>console.log(`Rumbo gateway listening on ${PORT}; core=${CORE_PORT}`));
+app.listen(PORT,"127.0.0.1",()=>console.log(`Rumbo gateway listening on ${PORT}; core=${CORE_PORT}`));
