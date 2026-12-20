@@ -54,7 +54,7 @@ export default function PublishedCatalog({ catalog }: { catalog: typeof catalogP
         {["", ...cities].map(city => <button key={city} type="button" aria-pressed={query === city}
           onClick={() => setQuery(city)}>{city || "Todos"}</button>)}
       </div>
-      <p className={styles.count} role="status">{results.length === 0 ? "No encontramos coincidencias. Prueba con otro destino o elige Todos." :
+      <p key={results.length} className={styles.count} role="status">{results.length === 0 ? "No encontramos coincidencias. Prueba con otro destino o elige Todos." :
         results.length === 1 ? "1 paquete" : results.length + " paquetes"}</p>
       <div className={`deal-grid ${styles.grid}`}>
         {results.map(p => <article className="deal-card" key={p.id}>
