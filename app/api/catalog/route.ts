@@ -1,5 +1,6 @@
 import { NextResponse } from "next/server";
 import { accessConfiguration, backendMessage, fetchRumboApi, parseJson } from "../../../lib/rumbo-access";
+import { catalogPreview } from "../../../lib/published-catalog";
 import type { TravelPackage } from "../../../lib/travel-packages";
 
 export const dynamic = "force-dynamic";
@@ -20,7 +21,7 @@ function toPackage(product:NativeProduct):TravelPackage{
 
 export async function GET(){
  const provider=accessConfiguration();
- if(!provider)return NextResponse.json({mode:"error",packages:[],message:"Rumbo API no está configurada."},{status:503,headers:{"Cache-Control":"no-store"}});
+ if (!provider) return NextResponse.json(catalogPreview, { headers: { "Cache-Control": "no-store" } });
  try{
   const response=await fetchRumboApi(provider,"/api/catalog");
   const payload=await parseJson(response) as {products?:NativeProduct[]};

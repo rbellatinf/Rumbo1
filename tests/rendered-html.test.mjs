@@ -27,4 +27,18 @@ test("renders Rumbo metadata using the production Next.js build", async (t) => {
   assert.match(html, developmentPreviewMeta);
   assert.match(html, /<title>Rumbo/);
   assert.doesNotMatch(html, /\.onrender\.com/);
+  if (!process.env.RUMBO_API_URL) {
+    const result = await fetch(new URL("/api/catalog", response.url));
+    assert.equal(result.status, 200);
+    const catalog = await result.json();
+    assert.equal(catalog.mode, "snapshot");
+    assert.equal(catalog.packages.length, 14);
+    assert.equal(new Set(catalog.packages.map(p => p.id)).size, 14);
+    for (const p of catalog.packages) {
+      assert.equal(p.bookable, false);
+      assert.ok(!p.price && !p.variantId && !p.capacity);
+      assert.ok(html.includes(p.destination));
+    }
+    assert.doesNotMatch(html, /Reintentando automáticamente|Rumbo API no está configurada|>Reservar</);
+  }
 });

@@ -1,0 +1,160 @@
+[
+  {
+    "id": "pkg-ata-010",
+    "destination": "Escapada a Huaraz",
+    "city": "Huaraz",
+    "country": "Perú",
+    "image": "https://pub-4a41d3634afa4e46b3be096a1d931aa7.r2.dev/catalog/suppliers/2026-09/pkg-ata-010/huaraz-1.webp",
+    "duration": "2 días / 1 noche",
+    "tag": "Aventura - Naturaleza",
+    "included": [],
+    "summary": "Paquetes a Huaraz con hotel, traslados y tours"
+  },
+  {
+    "id": "pkg-ata-011",
+    "destination": "Huaraz Natural",
+    "city": "Huaraz",
+    "country": "Perú",
+    "image": "https://pub-4a41d3634afa4e46b3be096a1d931aa7.r2.dev/catalog/suppliers/2026-09/pkg-ata-011/huaraz-2.webp",
+    "duration": "3 días / 2 noches",
+    "tag": "Aventura - Naturaleza",
+    "included": [],
+    "summary": "Paquetes a Huaraz con hotel, traslados y tours"
+  },
+  {
+    "id": "pkg-jau-006",
+    "destination": "Selva Central Viva",
+    "city": "La Merced",
+    "country": "Perú",
+    "image": "https://pub-4a41d3634afa4e46b3be096a1d931aa7.r2.dev/catalog/suppliers/2026-09/pkg-jau-006/selva-central-1.webp",
+    "duration": "3 días / 2 noches",
+    "tag": "Cultural - Naturaleza",
+    "included": [],
+    "summary": "Paquete a La Merced con hotel, tours y traslados"
+  },
+  {
+    "id": "pkg-tpp-001",
+    "destination": "Tarapoto Express",
+    "city": "Tarapoto",
+    "country": "Perú",
+    "image": "https://pub-4a41d3634afa4e46b3be096a1d931aa7.r2.dev/catalog/suppliers/2026-09/pkg-tpp-001/tarapoto-1.webp",
+    "duration": "3 días / 2 noches",
+    "tag": "Cultural - Naturaleza",
+    "included": [],
+    "summary": "Paquete a Tarapoto con hotel, tours y traslados"
+  },
+  {
+    "id": "pkg-ata-012",
+    "destination": "Huaraz Fascinante",
+    "city": "Huaraz",
+    "country": "Perú",
+    "image": "https://pub-4a41d3634afa4e46b3be096a1d931aa7.r2.dev/catalog/suppliers/2026-09/pkg-ata-012/huaraz-3.webp",
+    "duration": "4 días / 3 noches",
+    "tag": "Aventura - Naturaleza",
+    "included": [],
+    "summary": "Paquetes a Huaraz con hotel, traslados y tours"
+  },
+  {
+    "id": "pkg-jau-007",
+    "destination": "Selva Central de Encanto",
+    "city": "La Merced",
+    "country": "Perú",
+    "image": "https://pub-4a41d3634afa4e46b3be096a1d931aa7.r2.dev/catalog/suppliers/2026-09/pkg-jau-007/selva-central-2.webp",
+    "duration": "4 días / 3 noches",
+    "tag": "Cultural - Naturaleza",
+    "included": [],
+    "summary": "Paquete a La Merced con hotel, tours y traslados"
+  },
+  {
+    "id": "pkg-tpp-002",
+    "destination": "Tarapoto Esencial",
+    "city": "Tarapoto",
+    "country": "Perú",
+    "image": "https://pub-4a41d3634afa4e46b3be096a1d931aa7.r2.dev/catalog/suppliers/2026-09/pkg-tpp-002/tarapoto-2.webp",
+    "duration": "4 días / 3 noches",
+    "tag": "Cultural - Naturaleza",
+    "included": [],
+    "summary": "Paquete a Tarapoto con hotel, tours y traslados"
+  },
+  {
+    "id": "pkg-tum-009",
+    "destination": "Verano Eterno",
+    "city": "Tumbes",
+    "country": "Perú",
+    "image": "https://pub-4a41d3634afa4e46b3be096a1d931aa7.r2.dev/catalog/suppliers/2026-09/pkg-tum-009/playas-del-norte-1.webp",
+    "duration": "4 días / 3 noches",
+    "tag": "Playa",
+    "included": [],
+    "summary": "Paquete a Playas del norte con hotel y traslados"
+  },
+  {
+    "id": "paquete-panama-5-dias-4-noches",
+    "destination": "Panamá",
+    "city": "Ciudad de Panamá",
+    "country": "Panamá",
+    "image": "https://pub-4a41d3634afa4e46b3be096a1d931aa7.r2.dev/gvvfzevs4tccnt4btxwy680q9d7l",
+    "duration": "5 días / 4 noches",
+    "tag": "Internacional",
+    "included": [
+      "Hotel con desayuno",
+      "Traslados",
+      "City tour"
+    ],
+    "summary": "Paquete turístico a Ciudad de Panamá con alojamiento, traslados y actividades."
+  },
+  {
+    "id": "pkg-jau-008",
+    "destination": "Selva Central Experiencia Completa",
+    "city": "La Merced",
+    "country": "Perú",
+    "image": "https://pub-4a41d3634afa4e46b3be096a1d931aa7.r2.dev/catalog/suppliers/2026-09/pkg-jau-008/selva-central-3.webp",
+    "duration": "5 días / 4 noches",
+    "tag": "Cultural - Naturaleza",
+    "included": [],
+    "summary": "Paquete a La Merced con hotel, tours y traslados"
+  },
+  {
+    "id": "paquete-miami-5-dias-4-noches",
+    "destination": "Miami",
+    "city": "Miami",
+    "country": "Estados Unidos",
+    "image": "https://pub-4a41d3634afa4e46b3be096a1d931aa7.r2.dev/3catei9qospldeo73zau9czjkqsg",
+    "duration": "5 días / 4 noches",
+    "tag": "Internacional",
+    "included": [],
+    "summary": ""
+  },
+  {
+    "id": "pkg-tpp-003",
+    "destination": "Tarapoto Mágico",
+    "city": "Tarapoto",
+    "country": "Perú",
+    "image": "https://pub-4a41d3634afa4e46b3be096a1d931aa7.r2.dev/catalog/suppliers/2026-09/pkg-tpp-003/tarapoto-3.webp",
+    "duration": "5 días / 4 noches",
+    "tag": "Cultural - Naturaleza",
+    "included": [],
+    "summary": "Paquete a Tarapoto con hotel, tours y traslados"
+  },
+  {
+    "id": "pkg-tpp-004",
+    "destination": "Tarapoto Naturaleza Amazónica",
+    "city": "Tarapoto",
+    "country": "Perú",
+    "image": "https://pub-4a41d3634afa4e46b3be096a1d931aa7.r2.dev/catalog/suppliers/2026-09/pkg-tpp-004/tarapoto-4.webp",
+    "duration": "6 días / 5 noches",
+    "tag": "Cultural - Naturaleza",
+    "included": [],
+    "summary": "Paquete a Tarapoto con hotel, tours y traslados"
+  },
+  {
+    "id": "pkg-tpp-005",
+    "destination": "Tarapoto Magia Amazónica",
+    "city": "Tarapoto",
+    "country": "Perú",
+    "image": "https://pub-4a41d3634afa4e46b3be096a1d931aa7.r2.dev/catalog/suppliers/2026-09/pkg-tpp-005/tarapoto-5.webp",
+    "duration": "7 días / 6 noches",
+    "tag": "Cultural - Naturaleza",
+    "included": [],
+    "summary": "Paquete a Tarapoto con hotel, tours y traslados"
+  }
+]
