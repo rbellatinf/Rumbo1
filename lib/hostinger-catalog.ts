@@ -1,5 +1,4 @@
 import { createPool, type Pool, type RowDataPacket } from "mysql2/promise";
-import { catalogPreview } from "./published-catalog";
 
 const globals = globalThis as typeof globalThis & {
   rumboPool?: Pool;
@@ -35,29 +34,8 @@ async function initialize(pool: Pool) {
       updated_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP,
       INDEX listing(status, sort_order)
     ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4`);
-    await db.beginTransaction();
-    const version = "public-catalog-20261220";
-    try {
-      await db.execute("INSERT INTO rumbo_catalog_migrations(version_id) VALUES (?)", [version]);
-    } catch (error) {
-      if ((error as {code?: string}).code !== "ER_DUP_ENTRY") throw error;
-      await db.rollback();
-      return;
-    }
-    const [existing] = await db.query<RowDataPacket[]>("SELECT slug FROM rumbo_catalog_products LIMIT 1");
-    if (!existing.length) {
-      for (const [index, p] of catalogPreview.packages.entries()) {
-        await db.execute(`INSERT INTO rumbo_catalog_products
-          (slug,name,city,country,image_url,duration_label,tag,included_json,short_description,status,sort_order)
-          VALUES (?,?,?,?,?,?,?,?,?,'published',?)`, [
-          p.id, p.destination, p.city, p.country, p.image, p.duration, p.tag,
-          JSON.stringify(p.included), p.summary, index + 1,
-        ]);
-      }
-    }
-    await db.commit();
+    // Catalog records are managed explicitly; never seed or publish sample products on startup.
   } catch (error) {
-    await db.rollback();
     throw error;
   } finally {
     db.release();
