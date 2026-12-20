@@ -37,3 +37,6 @@ export async function parseJson(response:Response){const text=await response.tex
 export function backendMessage(payload:Record<string,unknown>,fallback:string){const error=payload.error;if(error&&typeof error==="object"&&typeof(error as Record<string,unknown>).message==="string")return(error as Record<string,string>).message;if(typeof payload.message==="string")return payload.message;return fallback}
 export function noStoreJson(payload:unknown,status=200){return NextResponse.json(payload,{status,headers:{"Cache-Control":"no-store"}})}
 export function sessionCookieOptions(remember=false){return{httpOnly:true,secure:process.env.NODE_ENV==="production",sameSite:"lax" as const,path:"/",maxAge:remember?60*60*24*30:60*60*12}}
+
+// Legacy routes must always enforce real sessions on this deployment.
+export function demoMode(): false { return false; }
